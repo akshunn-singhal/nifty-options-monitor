@@ -23,11 +23,17 @@ OUTPUT_FILE = DATA_DIR / "live_ticks.json"
 
 IST = ZoneInfo("Asia/Kolkata")
 
+sws = None  # set in __main__, used by on_open
+
 SYMBOLS = {
     "99926000": "NIFTY 50 SPOT",
     "64154": "NIFTY 26300 PE",
     "64153": "NIFTY 26300 CE"
 }
+
+def paise_to_rupees(value):
+    return None if value is None else round(value / 100, 2)
+
 
 def authenticate():
 
@@ -95,10 +101,9 @@ def save_tick(tick):
 
         existing[tick["symbol"]] = tick
 
-        OUTPUT_FILE.write_text(
-            json.dumps(existing, indent=2),
-            encoding="utf-8"
-        )
+        tmp = OUTPUT_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(existing, indent=2), encoding="utf-8")
+        tmp.replace(OUTPUT_FILE)  # atomic: readers never see a half-written file
 
     except (OSError, ValueError) as error:
         print("Local tick storage warning:", error)
@@ -133,10 +138,10 @@ def on_data(wsapp, message):
             "oi": message.get("open_interest"),
             "buy_quantity": message.get("total_buy_quantity"),
             "sell_quantity": message.get("total_sell_quantity"),
-            "open": message.get("open_price_of_the_day"),
-            "high": message.get("high_price_of_the_day"),
-            "low": message.get("low_price_of_the_day"),
-            "close": message.get("closed_price")
+            "open": paise_to_rupees(message.get("open_price_of_the_day")),
+            "high": paise_to_rupees(message.get("high_price_of_the_day")),
+            "low": paise_to_rupees(message.get("low_price_of_the_day")),
+            "close": paise_to_rupees(message.get("closed_price"))
         }
 
         save_tick(tick)
@@ -155,7 +160,7 @@ def on_data(wsapp, message):
 
 def on_open(wsapp):
 
-     print("\nWebSocket connected successfully.")
+    print("\nWebSocket connected successfully.")
 
     contracts = load_contracts()
 

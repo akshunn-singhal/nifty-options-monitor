@@ -27,6 +27,7 @@ def credentials_configured():
 # Your existing Zerodha position
 POSITION = {
     "symbol": "NIFTY",
+    "side": "LONG",          # LONG = bought the option, SHORT = sold it
     "option_type": "PE",
     "strike": 26300,
     "expiry": "2026-12-29",
@@ -42,6 +43,19 @@ RISK = {
     "additional_warning": 15000,
     "additional_high_risk": 20000,
     "additional_maximum": 25000
+}
+
+# Pricing model inputs
+MODEL = {
+    "risk_free_rate": 0.065,     # approx. Indian 91-day T-bill / repo
+    "expiry_time": "15:30"       # NIFTY expiry settles at market close (IST)
+}
+
+# Exit-signal tuning (all optional, sensible defaults live in risk_engine.py)
+SIGNALS = {
+    "max_tick_age_seconds": 15,
+    "theta_burn_warning_pct": 2.5,   # flag if time decay > 2.5% of premium/day
+    "low_dte_warning_days": 5        # flag when expiry is close
 }
 
 # Monitoring configuration

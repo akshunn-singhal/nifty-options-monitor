@@ -6,3 +6,7 @@ __pycache__/
 *.db
 logs/
 .streamlit/secrets.toml
+
+.pytest_cache/
+data/live_ticks.json
+data/*.tmp

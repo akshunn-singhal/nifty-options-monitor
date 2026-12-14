@@ -9,3 +9,4 @@ smartapi-python
 pyotp
 logzero
 websocket-client
+pytest
