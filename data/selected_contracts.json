@@ -1,0 +1,28 @@
+{
+    "PE": {
+        "token": "64154",
+        "symbol": "NIFTY29DEC2626300PE",
+        "name": "NIFTY",
+        "expiry": "29DEC2026",
+        "strike": "2630000.000000",
+        "lotsize": "65",
+        "instrumenttype": "OPTIDX",
+        "exch_seg": "NFO",
+        "tick_size": "5.000000",
+        "freeze_qty": "1801",
+        "is_cas_enabled": false
+    },
+    "CE": {
+        "token": "64153",
+        "symbol": "NIFTY29DEC2626300CE",
+        "name": "NIFTY",
+        "expiry": "29DEC2026",
+        "strike": "2630000.000000",
+        "lotsize": "65",
+        "instrumenttype": "OPTIDX",
+        "exch_seg": "NFO",
+        "tick_size": "5.000000",
+        "freeze_qty": "1801",
+        "is_cas_enabled": false
+    }
+}

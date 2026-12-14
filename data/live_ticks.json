@@ -1,0 +1,30 @@
+{
+  "NIFTY29DEC2626300CE": {
+    "symbol": "NIFTY29DEC2626300CE",
+    "token": "64153",
+    "ltp": 193.05,
+    "exchange_time": "2026-12-14T09:11:00+05:30",
+    "volume": 2019745,
+    "oi": 896740,
+    "buy_quantity": 30225.0,
+    "sell_quantity": 26195.0,
+    "open": 10000,
+    "high": 21000,
+    "low": 10000,
+    "close": 13650
+  },
+  "NIFTY29DEC2626300PE": {
+    "symbol": "NIFTY29DEC2626300PE",
+    "token": "64154",
+    "ltp": 475.8,
+    "exchange_time": "2026-12-14T09:11:00+05:30",
+    "volume": 175240,
+    "oi": 270660,
+    "buy_quantity": 5525.0,
+    "sell_quantity": 9945.0,
+    "open": 71500,
+    "high": 73610,
+    "low": 45500,
+    "close": 59705
+  }
+}
